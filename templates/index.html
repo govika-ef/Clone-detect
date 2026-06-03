@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clone Attack Detection | CPS Security</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <header class="hero">
+    <p class="tag">Cyber-Physical Systems Security</p>
+    <h1>Data-Intelligent Clone Attack Detection</h1>
+    <p class="subtitle">
+      Phase 1: Summation + Compressed Sensing &nbsp;|&nbsp;
+      Phase 2: Random Forest + NLP Feature Extraction
+    </p>
+  </header>
+
+  <main class="container">
+    <section class="card samples-card">
+      <h2>Demo samples (built-in)</h2>
+      <p class="hint">Neenga separate file theva illa — card click pannunga, auto fill aagum. <strong>Load &amp; Run</strong> nu full demo.</p>
+      <div id="sample-gallery" class="sample-gallery">
+        <p class="muted">Loading samples…</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Analyze CPS Reading</h2>
+      <form id="detect-form">
+        <label>Sensor values (comma-separated)</label>
+        <input type="text" id="sensor_values" placeholder="48.2, 51.1, 49.8, 50.5, 52.0, 49.3" required />
+
+        <label>Reported sum (from device)</label>
+        <input type="number" step="any" id="reported_sum" placeholder="301.0" required />
+
+        <label>Communication log (NLP)</label>
+        <textarea id="log_text" rows="3" placeholder="user 412 authenticated device 88 normal telemetry"></textarea>
+
+        <div class="actions">
+          <button type="submit">Run Detection</button>
+          <button type="button" id="sample-legit" class="secondary">Load legitimate sample</button>
+          <button type="button" id="sample-clone" class="secondary danger">Load clone attack sample</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" id="results" hidden>
+      <h2>Detection Results</h2>
+      <div id="verdict" class="verdict"></div>
+      <pre id="output"></pre>
+    </section>
+  </main>
+
+  <footer>
+    <p>Clone Attack Detection Framework — Random Forest &amp; NLP</p>
+  </footer>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
